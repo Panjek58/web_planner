@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Content Planner 2026 — Visitiga Media</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --orange: #E85D04;
+  --orange-dark: #C44B00;
+  --orange-light: #FFF3EC;
+  --bg: #F4F3EF;
+  --white: #FFFFFF;
+  --surface: #F9F8F6;
+  --border: #E6E5E1;
+  --border-2: #D0CFCB;
+  --text-1: #1A1918;
+  --text-2: #6B6A67;
+  --text-3: #A8A7A3;
+  --vt: #E85D04;
+  --av: #2563EB;
+  --led: #7C3AED;
+  --adv: #059669;
+  --header-h: 64px;
+  --ctrl-h: 52px;
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text-1);
+  min-height: 100vh;
+  font-size: 14px;
+  line-height: 1.5;
+}
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+/* HEADER */
+.header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  height: var(--header-h);
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; padding: 0 28px;
+  gap: 0;
+}
+.header-left {
+  display: flex; align-items: center; gap: 12px;
+  flex-shrink: 0;
+}
+.logo-mark {
+  width: 32px; height: 32px;
+  background: var(--orange);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.logo-mark svg { width: 16px; height: 16px; }
+.logo-text {
+  font-family: 'Syne', sans-serif;
+  font-size: 15px; font-weight: 700;
+  color: var(--text-1);
+  letter-spacing: -0.01em;
+}
+.header-sep {
+  width: 1px; height: 20px; background: var(--border);
+  margin: 0 16px; flex-shrink: 0;
+}
+.page-label {
+  font-size: 13px; color: var(--text-2); font-weight: 400;
+}
+.header-months {
+  display: flex; align-items: center; gap: 2px;
+  margin-left: auto;
+}
+.month-tab {
+  padding: 7px 16px; border-radius: 8px;
+  font-size: 13px; font-weight: 500; color: var(--text-2);
+  transition: all .18s ease;
+  border: 1px solid transparent;
+}
+.month-tab:hover { color: var(--text-1); background: var(--surface); }
+.month-tab.active {
+  color: var(--orange); background: var(--orange-light);
+  border-color: rgba(232, 93, 4, 0.2);
+  font-weight: 600;
+}
+
+/* THEME BAR */
+.theme-bar {
+  position: fixed; top: var(--header-h); left: 0; right: 0; z-index: 90;
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 28px;
+  display: flex; align-items: center; gap: 20px;
+  flex-wrap: wrap;
+}
+.theme-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 12px;
+  background: var(--orange-light); border-radius: 99px;
+  font-size: 12px; font-weight: 500; color: var(--orange-dark);
+}
+.theme-badge::before {
+  content: ''; width: 5px; height: 5px;
+  border-radius: 50%; background: var(--orange);
+}
+.theme-stats {
+  display: flex; gap: 8px; margin-left: auto; flex-wrap: wrap;
+}
+.theme-stat {
+  display: flex; align-items: center; gap: 7px;
+  padding: 4px 12px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 8px; font-size: 12px;
+}
+.stat-dot {
+  width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0;
+}
+.stat-label { color: var(--text-2); }
+.stat-count { font-weight: 600; color: var(--text-1); }
+
+/* CONTROLS BAR */
+.controls-bar {
+  position: fixed; z-index: 80;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 28px;
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+}
+.filter-label { font-size: 12px; color: var(--text-3); font-weight: 500; flex-shrink: 0; }
+.filters { display: flex; gap: 6px; flex-wrap: wrap; }
+.filter-btn {
+  padding: 5px 14px; border-radius: 99px; font-size: 12px; font-weight: 500;
+  border: 1px solid var(--border-2); color: var(--text-2);
+  transition: all .18s ease;
+}
+.filter-btn:hover { border-color: var(--text-3); color: var(--text-1); }
+.filter-btn.active {
+  background: var(--orange); border-color: var(--orange);
+  color: #fff;
+}
+.legend-sep { width: 1px; height: 18px; background: var(--border); margin: 0 4px; }
+.legend { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+.leg-label { font-size: 12px; color: var(--text-3); }
+.leg-badge {
+  padding: 3px 9px; border-radius: 99px; font-size: 11px; font-weight: 500;
+}
+
+/* MAIN GRID */
+.main-wrap {
+  overflow-x: auto;
+  padding: 20px 28px 40px;
+}
+.main-grid {
+  min-width: 900px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.grid-header {
+  display: grid;
+  grid-template-columns: 148px repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  padding: 0 0 10px;
+  border-bottom: 2px solid var(--border);
+}
+.gh-empty {}
+.gh-week {
+  text-align: center;
+  padding: 0 4px;
+}
+.gh-wnum {
+  font-family: 'Syne', sans-serif;
+  font-size: 13px; font-weight: 600;
+  color: var(--text-1); display: block;
+}
+.gh-wtheme {
+  font-size: 11px; color: var(--text-3); margin-top: 2px;
+  display: block;
+}
+.div-row {
+  display: grid;
+  grid-template-columns: 148px repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  transition: opacity .2s ease;
+}
+.div-row.dimmed { opacity: 0.12; pointer-events: none; }
+.row-label {
+  padding-top: 12px; padding-right: 8px;
+}
+.row-div-name {
+  display: flex; align-items: center; gap: 8px;
+  font-family: 'Syne', sans-serif;
+  font-size: 13px; font-weight: 600; color: var(--text-1);
+}
+.row-div-dot {
+  width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0;
+}
+.row-div-sub {
+  font-size: 11px; color: var(--text-3); margin-top: 4px;
+  padding-left: 17px; line-height: 1.4;
+}
+.content-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-left-width: 4px;
+  border-radius: 10px;
+  padding: 11px 12px 10px;
+  transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+  cursor: default;
+}
+.content-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.07);
+  border-color: var(--border-2);
+}
+.card-type {
+  display: inline-flex;
+  font-size: 10px; font-weight: 600;
+  padding: 2px 8px; border-radius: 99px;
+  margin-bottom: 6px; letter-spacing: 0.02em;
+}
+.card-title {
+  font-size: 12px; line-height: 1.45;
+  color: var(--text-1); margin-bottom: 8px;
+  font-weight: 400;
+}
+.card-meta {
+  display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+}
+.card-format {
+  font-size: 10px; color: var(--text-2);
+  background: var(--surface); border: 1px solid var(--border);
+  padding: 2px 7px; border-radius: 4px;
+}
+.card-plat {
+  font-size: 9px; font-weight: 600;
+  padding: 2px 6px; border-radius: 4px;
+  letter-spacing: 0.04em;
+}
+.plat-ig { background: #FDE8F0; color: #BE185D; }
+.plat-yt { background: #FEE2E2; color: #B91C1C; }
+.plat-li { background: #DBEAFE; color: #1D4ED8; }
+.plat-tt { background: #F3F4F6; color: #374151; }
+
+/* FOOTER */
+.footer {
+  text-align: center; padding: 24px 28px 32px;
+  font-size: 11px; color: var(--text-3);
+}
+.footer span { color: var(--orange); font-weight: 500; }
+
+/* PRINT */
+@media print {
+  .header, .theme-bar, .controls-bar { position: relative; }
+  .main-wrap { padding: 0; }
+  .content-card:hover { transform: none; box-shadow: none; }
+  @page { margin: 1cm; }
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-left">
+    <div class="logo-mark">
+      <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="1" y="1" width="6" height="6" rx="1.5" fill="white"/>
+        <rect x="9" y="1" width="6" height="6" rx="1.5" fill="white" fill-opacity="0.6"/>
+        <rect x="1" y="9" width="6" height="6" rx="1.5" fill="white" fill-opacity="0.6"/>
+        <rect x="9" y="9" width="6" height="6" rx="1.5" fill="white" fill-opacity="0.4"/>
+      </svg>
+    </div>
+    <span class="logo-text">Visitiga Media</span>
+    <div class="header-sep"></div>
+    <span class="page-label">Content Planner 2026</span>
+  </div>
+  <div class="header-months" id="month-tabs"></div>
+</header>
+
+<div id="theme-bar-el" style="position:fixed;top:64px;left:0;right:0;z-index:90;background:#fff;border-bottom:1px solid var(--border);padding:10px 28px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+  <div id="theme-badge" class="theme-badge"></div>
+  <div class="theme-stats" id="theme-stats"></div>
+</div>
+
+<div id="controls-bar-el" class="controls-bar" style="top:calc(64px + 49px);">
+  <span class="filter-label">Filter divisi:</span>
+  <div class="filters" id="filters"></div>
+  <div class="legend-sep"></div>
+  <span class="leg-label">Tipe:</span>
+  <div class="legend" id="legend"></div>
+</div>
+
+<div id="main-spacer" style="height:calc(64px + 49px + 53px);"></div>
+
+<div class="main-wrap">
+  <div class="main-grid" id="main-grid"></div>
+</div>
+
+<footer class="footer">
+  Dibuat untuk <span>Visitiga Media</span> · Content Planner April – Juni 2026 · 48 konten terencana
+</footer>
+
+<script>
+const MONTHS = [
+  { name:'April', theme:'Bulan Brand Awareness & Perkenalan Produk',
+    weeks:['Perkenalan','Deep Dive','Behind the Scene','Penawaran & CTA'] },
+  { name:'Mei', theme:'Bulan Edukasi, Engagement & Bukti Nyata',
+    weeks:['Edukasi Teknis','Project Showcase','Tips & Trik','Interaksi Audiens'] },
+  { name:'Juni', theme:'Bulan Konversi, Kepercayaan & Partnership',
+    weeks:['Testimoni','Partnership','Konten Spesial','Rekap Kuartal'] },
+];
+const DIVS = [
+  { id:'videotron', name:'Videotron', sub:'Outdoor & Indoor LED', color:'#E85D04' },
+  { id:'av', name:'Audio Visual', sub:'Classroom · Meeting · Auditorium', color:'#2563EB' },
+  { id:'led', name:'LED Immersive', sub:'& Videomapping', color:'#7C3AED' },
+  { id:'adv', name:'Advertising', sub:'Digital & Out-of-Home', color:'#059669' },
+];
+const TY = {
+  edukasi:    { l:'Edukasi',      bg:'#EFF6FF', c:'#1D4ED8' },
+  showcase:   { l:'Showcase',     bg:'#EDE9FE', c:'#5B21B6' },
+  bts:        { l:'Behind the Scene', bg:'#FEF9C3', c:'#854D0E' },
+  promo:      { l:'Promo',        bg:'#FEE2E2', c:'#B91C1C' },
+  casestudy:  { l:'Case Study',   bg:'#DCFCE7', c:'#15803D' },
+  tips:       { l:'Tips & Trik',  bg:'#DCFCE7', c:'#15803D' },
+  testimonial:{ l:'Testimoni',    bg:'#EFF6FF', c:'#1D4ED8' },
+  partnership:{ l:'Partnership',  bg:'#F3F4F6', c:'#374151' },
+  interaksi:  { l:'Interaksi',    bg:'#FEF9C3', c:'#854D0E' },
+};
+const DATA = {
+  April:{
+    videotron:[
+      {t:'Apa itu Videotron & kenapa bisnis Anda butuhnya?', ty:'edukasi', f:'Carousel', p:['IG','LI']},
+      {t:'LED outdoor vs indoor — mana yang tepat untuk Anda?', ty:'tips', f:'Carousel', p:['IG','LI']},
+      {t:'Proses instalasi Videotron dari A sampai Z', ty:'bts', f:'Reels', p:['IG','TT']},
+      {t:'Konsultasi gratis pemasangan Videotron — hubungi kami!', ty:'promo', f:'Story', p:['IG','LI']},
+    ],
+    av:[
+      {t:'Tour Smart Classroom modern impian sekolah Anda', ty:'showcase', f:'Video', p:['YT','IG']},
+      {t:'Meeting room canggih untuk produktivitas tim yang lebih tinggi', ty:'showcase', f:'Reels', p:['IG','TT']},
+      {t:'Di balik layar: Setup auditorium berkelas dunia', ty:'bts', f:'Video', p:['YT']},
+      {t:'Paket Smart Classroom spesial untuk sekolah & kampus', ty:'promo', f:'Carousel', p:['IG','LI']},
+    ],
+    led:[
+      {t:'LED Immersive: Pengalaman visual yang tak terlupakan', ty:'edukasi', f:'Carousel', p:['IG']},
+      {t:'Videomapping: Seni & Teknologi dalam satu pertunjukan', ty:'showcase', f:'Video', p:['YT']},
+      {t:'BTS: Persiapan penuh LED Immersive untuk event besar', ty:'bts', f:'Reels', p:['IG','TT']},
+      {t:'Jadikan event Anda spektakuler dengan LED Immersive!', ty:'promo', f:'Video', p:['IG','YT']},
+    ],
+    adv:[
+      {t:'Kenapa iklan digital jauh lebih efektif untuk brand Anda?', ty:'edukasi', f:'Infografis', p:['IG','LI']},
+      {t:'Case study: Brand X tingkatkan awareness 3x dengan Visitiga', ty:'casestudy', f:'Carousel', p:['IG','LI']},
+      {t:'Proses kreatif di balik pembuatan konten iklan digital', ty:'bts', f:'Reels', p:['IG']},
+      {t:'Free konsultasi strategi iklan digital untuk bisnis Anda', ty:'promo', f:'Story', p:['IG']},
+    ],
+  },
+  Mei:{
+    videotron:[
+      {t:'5 hal penting yang wajib dicek sebelum beli Videotron', ty:'tips', f:'Carousel', p:['IG','LI']},
+      {t:'Project spotlight: Videotron di pusat perbelanjaan Jakarta', ty:'showcase', f:'Carousel', p:['IG','LI']},
+      {t:'Tips merawat Videotron agar tetap prima & tahan lama', ty:'tips', f:'Carousel', p:['IG']},
+      {t:'Q&A: Pertanyaan paling sering soal Videotron dijawab!', ty:'interaksi', f:'Carousel', p:['IG']},
+    ],
+    av:[
+      {t:'Perbedaan Smart Classroom vs ruang kelas konvensional', ty:'edukasi', f:'Infografis', p:['IG','LI']},
+      {t:'Transformasi meeting room perusahaan multinasional bersama Visitiga', ty:'casestudy', f:'Video', p:['YT','LI']},
+      {t:'7 fitur wajib Smart Classroom di tahun 2026', ty:'tips', f:'Infografis', p:['IG','LI']},
+      {t:'Poll: Meeting room ideal seperti apa untuk tim Anda?', ty:'interaksi', f:'Story', p:['IG']},
+    ],
+    led:[
+      {t:'Apa yang membuat LED pitch berbeda di setiap venue?', ty:'edukasi', f:'Carousel', p:['IG']},
+      {t:'Highlight event: LED Immersive di konser & festival besar', ty:'showcase', f:'Reels', p:['IG','TT']},
+      {t:'Tips memilih tema videomapping yang tepat untuk acara Anda', ty:'tips', f:'Carousel', p:['IG']},
+      {t:'Mana yang lebih wow: LED Immersive atau Proyektor Mapping?', ty:'interaksi', f:'Carousel', p:['IG']},
+    ],
+    adv:[
+      {t:'ROI iklan digital vs iklan konvensional — data yang bicara', ty:'edukasi', f:'Infografis', p:['IG','LI']},
+      {t:'Kampanye iklan out-of-home terbaru klien Visitiga Media', ty:'showcase', f:'Carousel', p:['IG']},
+      {t:'5 kesalahan umum iklan digital & cara mengatasinya', ty:'tips', f:'Carousel', p:['IG','LI']},
+      {t:'Challenge: Tebak berapa budget iklan brand ternama ini!', ty:'interaksi', f:'Story', p:['IG','TT']},
+    ],
+  },
+  Juni:{
+    videotron:[
+      {t:'Testimoni klien: Videotron bantu boost penjualan 40%', ty:'testimonial', f:'Video', p:['IG','LI']},
+      {t:'Kemitraan strategis: Solusi Videotron terbaik bersama Visitiga', ty:'partnership', f:'Carousel', p:['IG','LI']},
+      {t:'Tren Videotron yang mendominasi semester 2 tahun 2026', ty:'edukasi', f:'Carousel', p:['IG','LI']},
+      {t:'Rekap Q2: Project Videotron terbaik dari Visitiga Media', ty:'showcase', f:'Carousel', p:['IG','LI']},
+    ],
+    av:[
+      {t:'Review guru: Smart Classroom ubah cara belajar siswa', ty:'testimonial', f:'Reels', p:['IG']},
+      {t:'Kolaborasi dengan institusi pendidikan unggulan Indonesia', ty:'partnership', f:'Video', p:['LI']},
+      {t:'Roadmap teknologi AV yang segera hadir — sneak peek!', ty:'edukasi', f:'Infografis', p:['LI']},
+      {t:'Highlight: AV solution terbaik Visitiga semester ini', ty:'showcase', f:'Video', p:['YT']},
+    ],
+    led:[
+      {t:'Penyelenggara event bicara soal pengalaman LED Immersive', ty:'testimonial', f:'Video', p:['YT']},
+      {t:'BTS: Kolaborasi visual artist x teknologi LED Visitiga', ty:'bts', f:'Reels', p:['IG','TT']},
+      {t:'Ide kreatif LED Immersive untuk perayaan Kemerdekaan RI', ty:'showcase', f:'Video', p:['IG','YT']},
+      {t:'Kilasan pertunjukan LED & Videomapping terbaik semester ini', ty:'showcase', f:'Reels', p:['IG','TT']},
+    ],
+    adv:[
+      {t:'Klien bicara: Kampanye iklan kami melampaui semua target', ty:'testimonial', f:'Carousel', p:['IG','LI']},
+      {t:'Bergabung sebagai mitra advertising Visitiga Media', ty:'partnership', f:'Carousel', p:['IG','LI']},
+      {t:'Mid-year promo: Paket iklan bundling spesial semester 2', ty:'promo', f:'Story', p:['IG']},
+      {t:'Capaian Q2 & preview strategi iklan untuk Q3 2026', ty:'showcase', f:'Infografis', p:['LI']},
+    ],
+  },
+};
+
+let aMonth = 'April', aFilter = 'all';
+
+function platClass(p) {
+  return { IG:'plat-ig', YT:'plat-yt', LI:'plat-li', TT:'plat-tt' }[p] || '';
+}
+
+function renderMonthTabs() {
+  document.getElementById('month-tabs').innerHTML = MONTHS.map(m =>
+    `<button class="month-tab${m.name===aMonth?' active':''}" onclick="setMonth('${m.name}')">${m.name}</button>`
+  ).join('');
+}
+
+function renderTheme() {
+  const m = MONTHS.find(x => x.name === aMonth);
+  document.getElementById('theme-badge').textContent = m.theme;
+  const mData = DATA[aMonth];
+  document.getElementById('theme-stats').innerHTML = DIVS.map(d =>
+    `<div class="theme-stat">
+      <span class="stat-dot" style="background:${d.color}"></span>
+      <span class="stat-label">${d.name}</span>
+      <span class="stat-count">${mData[d.id].length}</span>
+    </div>`
+  ).join('');
+}
+
+function renderFilters() {
+  const aAll = aFilter === 'all';
+  let h = `<button class="filter-btn${aAll?' active':''}" onclick="setFilter('all')">Semua</button>`;
+  h += DIVS.map(d => {
+    const isA = aFilter === d.id;
+    return `<button class="filter-btn${isA?' active':''}"
+      style="${isA?`background:${d.color};border-color:${d.color}`:''}"
+      onclick="setFilter('${d.id}')">${d.name}</button>`;
+  }).join('');
+  document.getElementById('filters').innerHTML = h;
+}
+
+function renderLegend() {
+  document.getElementById('legend').innerHTML = Object.values(TY).map(v =>
+    `<span class="leg-badge" style="background:${v.bg};color:${v.c}">${v.l}</span>`
+  ).join('');
+}
+
+function renderGrid() {
+  const m = MONTHS.find(x => x.name === aMonth);
+  const mData = DATA[aMonth];
+  const header = `<div class="grid-header">
+    <div class="gh-empty"></div>
+    ${m.weeks.map((wt,i) => `<div class="gh-week">
+      <span class="gh-wnum">Minggu ${i+1}</span>
+      <span class="gh-wtheme">${wt}</span>
+    </div>`).join('')}
+  </div>`;
+  const rows = DIVS.map(d => {
+    const dimmed = aFilter !== 'all' && aFilter !== d.id ? ' dimmed' : '';
+    const cards = mData[d.id].map(c => {
+      const ty = TY[c.ty];
+      const plats = c.p.map(p => `<span class="card-plat ${platClass(p)}">${p}</span>`).join('');
+      return `<div class="content-card" style="border-left-color:${d.color}">
+        <div class="card-type" style="background:${ty.bg};color:${ty.c}">${ty.l}</div>
+        <div class="card-title">${c.t}</div>
+        <div class="card-meta">
+          <span class="card-format">${c.f}</span>
+          ${plats}
+        </div>
+      </div>`;
+    }).join('');
+    return `<div class="div-row${dimmed}">
+      <div class="row-label">
+        <div class="row-div-name">
+          <span class="row-div-dot" style="background:${d.color}"></span>
+          ${d.name}
+        </div>
+        <div class="row-div-sub">${d.sub}</div>
+      </div>
+      ${cards}
+    </div>`;
+  }).join('');
+  document.getElementById('main-grid').innerHTML = header + rows;
+}
+
+function setMonth(m) { aMonth = m; renderMonthTabs(); renderTheme(); renderFilters(); renderGrid(); }
+function setFilter(f) { aFilter = f; renderFilters(); renderGrid(); }
+
+function init() {
+  renderMonthTabs();
+  renderTheme();
+  renderFilters();
+  renderLegend();
+  renderGrid();
+}
+init();
+</script>
+</body>
+</html>
